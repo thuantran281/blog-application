@@ -1,0 +1,118 @@
+version: 2
+
+# Dependabot version updates are configured here. Security updates are enabled in
+# repository settings (Settings > Code security > Dependabot alerts and
+# Dependabot security updates); the "security-updates" groups below control how
+# those PRs are grouped once security updates are enabled.
+
+updates:
+  # Root tooling: Playwright and the E2E test runner.
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      development-dependencies:
+        dependency-type: development
+    labels:
+      - dependencies
+      - root
+
+  # React client.
+  - package-ecosystem: npm
+    directory: "/client"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      production-dependencies:
+        dependency-type: production
+      development-dependencies:
+        dependency-type: development
+    labels:
+      - dependencies
+      - client
+
+  # Express API.
+  - package-ecosystem: npm
+    directory: "/server"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      production-dependencies:
+        dependency-type: production
+      development-dependencies:
+        dependency-type: development
+    labels:
+      - dependencies
+      - server
+
+  # GitHub Actions used by ci.yml and monitoring.yml.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      github-actions:
+        patterns:
+          - "*"
+    labels:
+      - dependencies
+      - github-actions
+
+  # Base images in the Dockerfile.
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      docker-images:
+        patterns:
+          - "*"
+    labels:
+      - dependencies
+      - docker
