@@ -47,7 +47,7 @@ A full-stack blog platform with authentication, publishing workflows, comments, 
 
 ## Prerequisites
 
-- Node.js 24 LTS (see `.nvmrc`)
+- Node.js 26 LTS (see `.nvmrc`)
 - npm
 - PostgreSQL 14+ (CI uses PostgreSQL 16)
 
