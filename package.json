@@ -11,7 +11,7 @@
     "test:e2e:install": "playwright install chromium"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "dotenv": "^18.0.9"
   }
 }
